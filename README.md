@@ -4,8 +4,10 @@
 
 演示站：<https://www.fxdev.cn> · 许可：[Apache-2.0](LICENSE)
 
-![首页](docs/preview-home.jpg)
-![文章页](docs/preview-post.jpg)
+| | 浅色 | 深色 |
+| --- | --- | --- |
+| **首页** | ![首页 · 浅色](docs/preview-home-light.jpg) | ![首页 · 深色](docs/preview-home-dark.jpg) |
+| **文章页** | ![文章页 · 浅色](docs/preview-post-light.jpg) | ![文章页 · 深色](docs/preview-post-dark.jpg) |
 
 没有封面图也能好看：视觉信息来自**排版、分类色、编号、等宽标签和材质**，而不是一张大图。
 默认全静态、无构建步骤、无运行时依赖（唯一的第三方资源 KaTeX 也已自托管）。
