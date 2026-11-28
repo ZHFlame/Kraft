@@ -28,7 +28,7 @@
 - 搜索：`⌘K` 浮层，构建时生成 `search.json`，前端本地过滤（不引第三方搜索）
 - 移动端：玻璃抽屉、单列卡片、表格与公式横向滚动
 - 无外部 CDN：KaTeX 样式与字体随主题分发，只在实际含公式的页面加载
-- 默认零外部请求：`hero.avatar` 留空时不发起任何第三方请求，填外链才会被引用
+- 默认零外部请求：`hero.avatar` 留空、`analytics` 全关时不发起任何第三方请求
 - 可访问性：跳转正文链接、`aria-current`、焦点环、抽屉 / 搜索的焦点困住、屏幕阅读器播报
 - 打印样式：去掉导航和侧栏，外链打印成 URL
 
@@ -93,7 +93,8 @@ theme: kraft
 | `post.outdated_days` | 数字 | 超过多少天在文首提示内容可能过时，`0` 关闭 |
 | `post.comments` | 布尔 | 文章页是否显示评论 |
 | `comments.giscus.*` | — | `repo / repo_id / category / category_id / mapping`，填了才会加载 |
-| `analytics.busuanzi` | 布尔 | 页脚 PV；开启会引入外部请求，默认关 |
+| `analytics.busuanzi` | 布尔 | 页脚 PV（不蒜子）；开启会引入外部请求，默认关 |
+| `analytics.clarity` | 项目 ID | Microsoft Clarity 会话录屏 / 热图；留空不加载 |
 | `pagination.style` | `numbers` | 分页样式 |
 | `footer.since` | 年份 | 页脚起始年 |
 | `footer.beian` | 文本 | 备案号；留空则不显示 |
@@ -162,6 +163,8 @@ themes/kraft/
 - 评论只做了 giscus（GitHub Discussions）；要别的系统得自己接。
 - PWA 只给了 manifest 和图标，没有 service worker（不做离线缓存，避免更新不生效）。
 - 文章页的锚点复制用 `navigator.clipboard`，非 HTTPS 下会静默失败（地址栏仍会更新）。
+- 统计：不蒜子在每次切页时重挂脚本，PV 与页面浏览对齐；Clarity 拿不到「新页面」事件，
+  主题只给它打 `page` / `title` 自定义标签，可按页面筛选录屏，但它的 Page views 会少于实际浏览。
 - 头像用外链时，图挂了会显示绿色字标兜底；想稳一点就放 `source/img/` 用本地文件。
 - `source/img/` 里是演示站的占位图标（字标 Fx），换成自己的覆盖同名文件即可。
 

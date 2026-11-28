@@ -284,6 +284,16 @@
     document.body.appendChild(s);
   }
 
+  /* Clarity 在 SPA 式切页里有个盲区：URL 变了它不认为是新页面。
+     每次换完内容给它打个自定义标签，至少能在筛选器 / 录屏里按页面区分。 */
+  function tagClarity() {
+    if (typeof window.clarity !== 'function') return;
+    try {
+      window.clarity('set', 'page', location.pathname);
+      if (document.title) window.clarity('set', 'title', document.title);
+    } catch (e) { /* 脚本没就绪就算了，不影响页面 */ }
+  }
+
   KF.bootView = function (fromNav) {
     for (var i = cleaners.length - 1; i >= 0; i--) {
       try { cleaners[i](); } catch (e) { /* 卸载失败不该拦住新页面 */ }
@@ -298,6 +308,7 @@
     if (KF.syncProgress) KF.syncProgress();
     syncTop();
     if (fromNav) refreshBusuanzi();
+    tagClarity();
   };
 
   /* ── 正文结构增强：图注 / 宽表格 / 代码块顶栏（幂等，跑两次不会重复包） ── */

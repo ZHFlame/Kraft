@@ -80,6 +80,7 @@ comments:
 # ── 统计 ──────────────────────────────
 analytics:
   busuanzi: false         # 开启会引入外部请求（busuanzi.ibruce.info）
+  clarity: ''             # Microsoft Clarity 项目 ID（www.clarity.ms/tag/<id>），留空不加载
 
 # ── 分页 ──────────────────────────────
 pagination:

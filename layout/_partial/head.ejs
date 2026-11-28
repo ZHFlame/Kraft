@@ -113,3 +113,14 @@
   root.style.setProperty('--acc-d', t[1]);
 })();
 </script>
+
+<% if (theme.analytics && theme.analytics.clarity) { %>
+<!-- Microsoft Clarity：会话录屏 / 热图，只有配了项目 ID 才加载 -->
+<script>
+(function (c, l, a, r, i, t, y) {
+  c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+  t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+  y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+})(window, document, 'clarity', 'script', '<%= theme.analytics.clarity %>');
+</script>
+<% } %>
