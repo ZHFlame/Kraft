@@ -1,0 +1,12 @@
+<%- partial('_partial/hero') %>
+<div class="sec-h">
+  <h2><%= page.current > 1 ? (__('earlier') || '更早的文章') : (__('latest') || '最近更新') %></h2><span class="line"></span>
+  <a href="<%- url_for('/archives/') %>"><%= __('all_posts', kf_stats().posts) %> →</a>
+</div>
+<% var posts = typeof page.posts.toArray === 'function' ? page.posts.toArray() : page.posts.data %>
+<section class="posts<%= (theme.home.layout === 'list') ? ' list' : '' %>">
+  <% posts.forEach(function (post, i) { %>
+    <%- partial('_partial/card', { post: post, index: i, lead: theme.home.lead && i === 0 && page.current === 1 }) %>
+  <% }) %>
+</section>
+<%- partial('_partial/pagination') %>

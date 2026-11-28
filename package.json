@@ -1,0 +1,22 @@
+{
+  "name": "hexo-theme-kraft",
+  "version": "0.1.0",
+  "description": "纸面 × 工程台：为技术笔记设计的 Hexo 主题",
+  "keywords": [
+    "hexo",
+    "theme",
+    "hexo-theme",
+    "paper",
+    "notes"
+  ],
+  "license": "Apache-2.0",
+  "author": "Ethan.Li",
+  "homepage": "https://github.com/ZHFlame/Kraft",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZHFlame/Kraft.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ZHFlame/Kraft/issues"
+  }
+}

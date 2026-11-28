@@ -1,0 +1,6 @@
+<div class="nf">
+  <div class="big">404</div>
+  <h2><%= __('nf_title') || '这一页可能还在某个分支里' %></h2>
+  <p><%= __('nf_text') || '链接失效，或者文章被我改过标题。' %></p>
+  <div class="btns"><a class="pri" href="<%- url_for('/') %>"><%= __('nf_home') || '回首页' %></a><a href="<%- url_for('/archives/') %>"><%= __('nf_archive') || '看归档' %></a></div>
+</div>

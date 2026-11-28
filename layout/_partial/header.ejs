@@ -1,0 +1,35 @@
+<header class="head">
+  <div class="wrap">
+    <div class="bar">
+      <a href="<%- url_for('/') %>" class="logo">
+        <span class="mark"><%= theme.logo || 'Fx' %></span>
+        <span class="nm"><b><%= config.title %></b><span><%= theme.subtitle || '' %></span></span>
+      </a>
+      <nav aria-label="<%= __('nav_label') || '主导航' %>">
+        <% Object.keys(theme.menu || {}).forEach(function (name) { var cur = is_current(theme.menu[name]); %>
+          <a href="<%- url_for(theme.menu[name]) %>" class="<%= cur ? 'on' : '' %>"<%= cur ? ' aria-current="page"' : '' %>><%= name %></a>
+        <% }) %>
+      </nav>
+      <div class="r">
+        <button type="button" class="search search-trigger" id="openSearch" aria-label="<%= __('search') || '搜索' %>">
+          ⌕ <span><%= __('search') || '搜索' %></span> <kbd>⌘K</kbd>
+        </button>
+        <button class="iconbtn" id="tbtn" type="button" aria-label="<%= __('toggle_theme') || '切换明暗' %>">☾</button>
+        <button class="iconbtn hamb" id="hbtn" type="button" aria-label="<%= __('menu') || '菜单' %>" aria-expanded="false" aria-controls="drawer">☰</button>
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="<%= __('menu') || '菜单' %>" hidden>
+      <button type="button" class="srch" aria-label="<%= __('search') || '搜索' %>"><span>⌕</span><span class="ph"><%= __('search_hint') || '搜索文章、标签…' %></span></button>
+      <% Object.keys(theme.menu || {}).forEach(function (name) { var cur = is_current(theme.menu[name]); %>
+        <a class="row <%= cur ? 'on' : '' %>" href="<%- url_for(theme.menu[name]) %>"<%= cur ? ' aria-current="page"' : '' %>><%= name %></a>
+      <% }) %>
+      <div class="sep"></div>
+      <div class="foot">
+        <span data-scheme="light"><%= __('light') || '浅色' %></span>
+        <span data-scheme="auto"><%= __('auto') || '跟随系统' %></span>
+        <span data-scheme="dark"><%= __('dark') || '深色' %></span>
+      </div>
+    </div>
+  </div>
+</header>

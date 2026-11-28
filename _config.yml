@@ -1,0 +1,91 @@
+# Kraft · 默认配置（站点侧用 _config.kraft.yml 覆盖）
+
+# ── 外观 ──────────────────────────────
+scheme: auto          # light | dark | auto
+accent: green         # green | vermilion | indigo | amber | "#0f7a4b"
+radius: md            # sm | md | lg
+density: comfy        # comfy | tight
+deco: high            # low | mid | high
+
+# ── 行为 ──────────────────────────────
+fast_nav: true        # 站内切页不刷新（改 <main> + View Transition）；false 就退回普通跳转
+
+# ── 站点标识 ──────────────────────────
+logo: K
+favicon: /img/favicon.svg
+favicon_png: /img/favicon-32.png
+apple_touch_icon: /img/apple-touch-icon.png
+manifest: /manifest.webmanifest
+social: {}                 # 页脚右侧的链接，例：{ GitHub: https://github.com/you }
+
+# ── SEO / 分享 ────────────────────────
+seo:
+  image: /img/og.png       # og:image，建议 1200×630
+  twitter: ''              # @yourname
+  structured_data: true    # JSON-LD（BlogPosting / WebSite / BreadcrumbList）
+  noindex_404: true
+  theme_color_light: '#f6f5f2'
+  theme_color_dark: '#0c0e0f'
+subtitle: ''               # 字标下方的小字
+menu:
+  首页: /
+  归档: /archives/
+  分类: /categories/
+  关于: /about/
+
+# ── 首页 ──────────────────────────────
+hero:
+  avatar: ''               # 留空则不显示；填 URL 或 /img/xxx.png
+  avatar_size: 72          # 显示尺寸（px，需与 CSS 中的 .ava-wrap 一致）
+  avatar_alt: ''           # 读屏用的替代文字
+  kicker: STUDY NOTES
+  title: 这里的笔记，<br>本来是写给自己看的。
+  note: ''                 # 一句话介绍，留空则整行不显示
+  panel: code         # code | none
+
+home:
+  layout: cards       # cards | list
+  card_tags: 2
+  lead: false          # 第一张卡横跨两列（会留下落单的卡片，默认关闭）
+
+# ── 分类配色（key = 分类名）────────────
+category_colors:           # 分类名 -> 颜色，没配的按内置调色板轮转
+  基础技术: "#2f4fc4"
+  机器人: "#0f7a4b"
+  项目源码: "#7645c9"
+  踩坑记录: "#a8681a"
+
+# ── 文章页 ────────────────────────────
+post:
+  toc: true
+  toc_number: true
+  toc_depth: 2
+  progress: true
+  license: CC BY-NC-SA 4.0
+  prev_next: true
+  share: true              # 文末分享（复制链接 / X / 微博）
+  edit_url: ''             # 例：https://github.com/me/blog/edit/main/
+  outdated_days: 0           # 超过多少天在文首提示「内容可能过时」，0 = 关闭
+  comments: true           # 文章页是否显示评论（单篇可用 front-matter 的 comments: false 关掉）
+
+# ── 评论（giscus）──────────────────────
+comments:
+  giscus:
+    repo: ''               # me/blog
+    repo_id: ''            # 在 giscus.app 取
+    category: Announcements
+    category_id: ''
+    mapping: pathname
+
+# ── 统计 ──────────────────────────────
+analytics:
+  busuanzi: false         # 开启会引入外部请求（busuanzi.ibruce.info）
+
+# ── 分页 ──────────────────────────────
+pagination:
+  style: numbers
+
+# ── 页脚 ──────────────────────────────
+footer:
+  since: 2025
+  beian: ""

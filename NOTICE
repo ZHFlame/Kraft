@@ -1,0 +1,10 @@
+Kraft
+Copyright 2026 Ethan.Li
+
+This product includes software developed by the KaTeX project
+(https://katex.org/), distributed under the MIT License. The bundled
+copy lives in source/vendor/katex/ and keeps the original license text
+next to it (source/vendor/katex/LICENSE).
+
+Icons and images under source/img/ are placeholders for the demo site;
+replace them with your own before publishing.

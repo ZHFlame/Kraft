@@ -1,0 +1,14 @@
+<% var posts = typeof page.posts.toArray === 'function' ? page.posts.toArray() : page.posts.data %>
+<div class="art">
+  <div class="crumb"><a href="<%- url_for('/') %>"><%= __('home') || '首页' %></a><span>/</span><span>#<%= page.tag %></span></div>
+  <header class="art-h">
+    <div class="kick"><i></i><%= __('tags') || '标签' %> · <%= posts.length %> <%= __('posts') || '篇' %></div>
+    <h1>#<%= page.tag %></h1>
+  </header>
+  <section class="posts">
+    <% posts.forEach(function (post, i) { %>
+      <%- partial('_partial/card', { post: post, index: i, lead: false }) %>
+    <% }) %>
+  </section>
+  <%- partial('_partial/pagination') %>
+</div>

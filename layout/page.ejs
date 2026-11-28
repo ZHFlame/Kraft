@@ -1,0 +1,90 @@
+<% var isCats = page.type === 'categories' %>
+<% var isTags = page.type === 'tags' %>
+<% var isIndex = isCats || isTags %>
+<div class="art">
+  <div class="crumb">
+    <a href="<%- url_for('/') %>"><%= __('home') || '首页' %></a><span>/</span><span><%= page.title %></span>
+  </div>
+
+  <% if (isIndex) { %>
+    <header class="art-h">
+      <div class="kick"><i></i><%= isCats ? (__('categories') || '分类') : (__('tags') || '标签') %> · <%= isCats ? site.categories.length : site.tags.length %></div>
+      <h1><%= page.title %></h1>
+    </header>
+    <% if (isCats) { %>
+      <div class="catgrid">
+        <% site.categories.toArray().sort(function (a, b) { return b.length - a.length }).forEach(function (cat, i) { var color = kf_color(cat.name, i) %>
+          <a class="cbox" href="<%- url_for(cat.path) %>" style="--cc:<%= color %>;--cb:<%= color %>1a">
+            <span class="blob"></span>
+            <div class="h"><h3><%= cat.name %></h3><span class="cnt"><%= String(cat.length).padStart(2, '0') %> <%= __('posts') || '篇' %></span></div>
+            <ul>
+              <% cat.posts.sort('date', -1).limit(3).each(function (p) { %>
+                <li><span class="d"><%= date(p.date, 'MM.DD') %></span><span class="t"><%= p.title %></span></li>
+              <% }) %>
+            </ul>
+          </a>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="cloud">
+        <% site.tags.toArray().sort(function (a, b) { return b.length - a.length }).forEach(function (t) { %>
+          <a class="tag<%= t.length > 2 ? ' xl' : (t.length === 2 ? ' lg' : '') %>" href="<%- url_for(t.path) %>"><%= t.name %> <b><%= t.length %></b></a>
+        <% }) %>
+      </div>
+    <% } %>
+  <% } else {
+       var st = kf_stats();
+       var cs = kf_codestats();
+       var newest = site.posts.toArray().sort(function (a, b) { return b.date.valueOf() - a.date.valueOf(); })[0];
+       var social = theme.social || {};
+       var topTags = site.tags.toArray().sort(function (a, b) { return b.length - a.length; }).slice(0, 4);
+  %>
+    <div class="art-grid">
+      <div class="paper page-paper">
+        <header class="art-h">
+          <h1><%= page.title %></h1>
+        </header>
+        <article class="prose"><%- page.content %></article>
+      </div>
+
+      <aside class="side">
+        <div class="sblk spec">
+          <div class="bh"><span class="lbl"><%= __('at_a_glance') || '速览' %></span><span class="lbl"><%= theme.footer.since || 2025 %>—<%= new Date().getFullYear() %></span></div>
+          <div class="rows">
+            <div class="row"><span class="sk"><%= __('post_count') || '文章' %></span><span class="sv mono"><%= st.posts %></span></div>
+            <div class="row"><span class="sk"><%= __('word_count') || '字数' %></span><span class="sv mono"><%= st.wval %></span></div>
+            <% if (cs.total) { %><div class="row"><span class="sk"><%= __('code') || '代码' %></span><span class="sv mono"><%= cs.blocks %> <%= __('blocks') || '块' %> · <%= cs.total.toLocaleString() %> <%= __('lines') || '行' %></span></div><% } %>
+            <div class="row"><span class="sk"><%= __('updated') || '更新' %></span><span class="sv mono"><%= date(newest ? newest.date : new Date(), 'YYYY.MM.DD') %></span></div>
+          </div>
+        </div>
+
+        <% if (Object.keys(social).length || true) { %>
+        <div class="sblk rel">
+          <div class="bh"><span class="lbl"><%= __('contact') || '联系' %></span><span class="lbl"><%= Object.keys(social).length + 1 %></span></div>
+          <% Object.keys(social).forEach(function (k, i) { %>
+            <a class="rr" href="<%= social[k] %>" target="_blank" rel="noopener me" style="--cc:var(--acc)">
+              <i class="d"></i><span class="rt"><%= k %></span><span class="rn">↗</span>
+            </a>
+          <% }) %>
+          <a class="rr" href="<%- url_for('/atom.xml') %>" style="--cc:var(--acc)">
+            <i class="d"></i><span class="rt"><%= __('rss') || 'RSS' %></span><span class="rn">↗</span>
+          </a>
+        </div>
+        <% } %>
+
+        <% if (topTags.length) { %>
+        <div class="sblk rel">
+          <div class="bh"><span class="lbl"><%= __('often') || '常写' %></span><span class="lbl"><%= topTags.length %></span></div>
+          <% topTags.forEach(function (t, i) { %>
+            <a class="rr" href="<%- url_for(t.path) %>" style="--cc:<%= kf_color(t.name, i) %>">
+              <i class="d"></i><span class="rt">#<%= t.name %></span><span class="rn"><%= t.length %></span>
+            </a>
+          <% }) %>
+        </div>
+        <% } %>
+
+        <a class="sblk stp" href="#" data-top><span><%= __('back_to_top') || '回到顶部' %></span><span class="a">↑</span></a>
+      </aside>
+    </div>
+  <% } %>
+</div>

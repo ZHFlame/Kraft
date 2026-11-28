@@ -1,0 +1,59 @@
+<% var st = kf_stats(); var newest = site.posts.toArray().sort(function(a,b){return b.date.valueOf()-a.date.valueOf()})[0] %>
+<% var panel = theme.hero.panel || 'code' %>
+<section class="hero2<%= panel === 'none' ? ' solo' : '' %>">
+  <div class="hero-l">
+    <div class="hero-id">
+      <% if (theme.hero.avatar) { %>
+      <span class="ava-wrap">
+        <img class="ava" src="<%= theme.hero.avatar %>"
+             width="<%= theme.hero.avatar_size || 64 %>" height="<%= theme.hero.avatar_size || 64 %>"
+             alt="<%= theme.hero.avatar_alt || (config.author || config.title) %>"
+             loading="eager" decoding="async" referrerpolicy="no-referrer">
+      </span>
+      <% } %>
+      <div class="kick"><i></i><%= theme.hero.kicker %></div>
+    </div>
+    <h1><%- theme.hero.title %></h1>
+    <p class="lede"><%= theme.hero.note %></p>
+    <div class="statsline">
+      <span><b><%= st.posts %></b> <%= __('posts') || '篇文章' %></span><span class="v"></span>
+      <% if (st.cats > 1) { %><span><b><%= String(st.cats).padStart(2, '0') %></b> <%= __('category_unit') || '个分类' %></span><span class="v"></span><% } %>
+      <span><b><%= st.wval %></b> <%= st.wunit %></span><span class="v"></span>
+      <span><%= __('updated_at') || '更新于' %> <%= date(newest ? newest.date : new Date(), 'MM.DD') %></span>
+    </div>
+    <% var cats = site.categories.toArray().sort(function (a, b) { return b.length - a.length; }).slice(0, 4) %>
+    <% if (cats.length > 1) { %>
+    <div class="quick">
+      <% cats.forEach(function (cat, i) { %>
+        <a class="q" href="<%- url_for(cat.path) %>" style="--cc:<%= kf_color(cat.name, i) %>">
+          <i class="d"></i><span class="n"><%= cat.name %></span><span class="c"><%= String(cat.length).padStart(2, '0') %></span>
+        </a>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+
+  <% if (panel === 'code') { var cs = kf_codestats();
+     var MAX = Math.max.apply(null, cs.list.slice(0, 1).map(function (x) { return x.lines; }).concat([1]));
+     var NAMES = { cpp: 'C++', plain: '终端输出', plaintext: '终端输出', text: '终端输出', xml: 'XML / HTML', html: 'XML / HTML', bash: 'Bash / Shell', shell: 'Bash / Shell', cmake: 'CMake', python: 'Python', yaml: 'YAML', js: 'JavaScript', javascript: 'JavaScript' };
+     var COLORS = { cpp: 'var(--acc)', plain: 'color-mix(in srgb, var(--ink) 22%, transparent)', plaintext: 'color-mix(in srgb, var(--ink) 22%, transparent)', text: 'color-mix(in srgb, var(--ink) 22%, transparent)', xml: '#1f6f8b', html: '#1f6f8b', bash: '#a8681a', shell: '#a8681a', cmake: '#2f4fc4', python: '#7645c9', yaml: '#7645c9', js: '#a8681a' };
+  %>
+  <aside class="panel-code">
+    <div class="ph"><span class="lbl"><%= __('code_composition') || '代码构成' %></span><span class="lbl"><%= cs.blocks %> <%= __('blocks') || '块' %></span></div>
+    <div class="stack">
+      <% cs.list.slice(0, 5).forEach(function (x) { %>
+        <i style="width:<%= (x.lines / cs.total * 100).toFixed(1) %>%;background:<%= COLORS[x.lang] || '#7b8a95' %>"></i>
+      <% }) %>
+    </div>
+    <% cs.list.slice(0, 5).forEach(function (x) { %>
+      <div class="lang">
+        <span class="sw" style="background:<%= COLORS[x.lang] || '#7b8a95' %>"></span>
+        <span class="nm"><%= NAMES[x.lang] || x.lang %></span>
+        <span class="pc"><%= Math.round(x.lines / cs.total * 100) %>%</span>
+        <span class="ln"><%= x.lines.toLocaleString() %></span>
+      </div>
+    <% }) %>
+    <div class="pfoot"><span><%= __('total_lines') || '共' %> <b><%= cs.total.toLocaleString() %></b> <%= __('lines') || '行' %></span><span><%= __('avg_per_post') || '篇均' %> <b><%= Math.max(1, Math.round(cs.total / Math.max(st.posts, 1))) %></b> <%= __('lines') || '行' %></span></div>
+  </aside>
+  <% } %>
+</section>

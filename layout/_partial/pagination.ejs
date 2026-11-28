@@ -1,0 +1,10 @@
+<% if (page.total > 1) { %>
+<nav class="pg1">
+  <% if (page.prev) { %><a class="nav" href="<%- url_for(page.prev_link) %>">‹ <%= __('prev_page') || '上一页' %></a><% } %>
+  <% for (var i = 1; i <= page.total; i++) { %>
+    <% var link = (i === 1) ? config.root : 'page/' + i + '/' %>
+    <a href="<%- url_for(link) %>" class="<%= i === page.current ? 'on' : '' %>"><%= i %></a>
+  <% } %>
+  <% if (page.next) { %><a class="nav" href="<%- url_for(page.next_link) %>"><%= __('next_page') || '下一页' %> ›</a><% } %>
+</nav>
+<% } %>

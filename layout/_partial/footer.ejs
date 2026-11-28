@@ -1,0 +1,24 @@
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-inner">
+      <span>
+        © <%= theme.footer.since || 2025 %>–<%= new Date().getFullYear() %> <%= config.author || config.title %>
+        <% if (theme.footer.beian) { %> <span class="dot">·</span> <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener"><%= theme.footer.beian %></a><% } %>
+        <% if (theme.analytics && theme.analytics.busuanzi) { %>
+          <span class="dot">·</span> <span id="busuanzi_container_site_pv" style="display:none"><span id="busuanzi_value_site_pv">–</span> <span data-i18n="pv"><%= __('pv') || '次访问' %></span></span>
+        <% } %>
+      </span>
+      <span class="foot-r">
+        <% var social = theme.social || {}; Object.keys(social).forEach(function (k) { %>
+          <a href="<%= social[k] %>" target="_blank" rel="noopener me"><%= k %></a>
+        <% }) %>
+        <a href="<%- url_for('/atom.xml') %>" type="application/atom+xml"><%= __('rss') || 'RSS' %></a>
+        <span class="foot-sep"></span>
+        <span>hexo · <a href="https://github.com/ZHFlame/Kraft" target="_blank" rel="noopener">Kraft</a></span>
+      </span>
+    </div>
+  </div>
+</footer>
+<% if (theme.analytics && theme.analytics.busuanzi) { %>
+<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<% } %>

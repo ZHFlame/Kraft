@@ -1,0 +1,127 @@
+<% var cat = page.categories.first() %>
+<% var kfW = kf_words(page); var kfThin = kfW === '0' %>
+<%
+  var kfT = (theme.post.toc && page.toc !== false)
+    ? kf_toc(page.content, theme.post.toc_depth, theme.post.toc_number) : null;
+  var kfCode = kf_postcode(page);
+  var kfRel = kf_related(page, 3);
+  var kfUpd = page.updated && date(page.updated, 'YYYY-MM-DD') !== date(page.date, 'YYYY-MM-DD');
+  var kfAbs = config.url + url_for(page.path);
+  var kfDays = theme.post.outdated_days || 0;
+  var kfAge = kfDays ? Math.floor((Date.now() - (page.updated || page.date).valueOf()) / 86400000) : 0;
+  var g = (theme.comments && theme.comments.giscus) || {};
+  var kfCmt = theme.post.comments !== false && page.comments !== false
+    && g.repo && g.repo_id && g.category_id;
+%>
+<div class="art">
+  <div class="crumb">
+    <a href="<%- url_for('/') %>"><%= __('home') || '首页' %></a><span>/</span>
+    <% if (cat) { %><a href="<%- url_for(cat.path) %>"><%= cat.name %></a><span>/</span><% } %>
+    <span><%= __('post') || '正文' %></span>
+  </div>
+
+  <div class="art-grid">
+    <div class="paper">
+      <header class="art-h">
+        <div class="kick"><i></i><%= cat ? cat.name : (__('uncategorized') || '未分类') %><%= page.tags.length ? ' · ' + page.tags.first().name : '' %></div>
+        <h1><%= page.title %></h1>
+        <div class="art-meta">
+          <span><b><%= date(page.date, 'YYYY-MM-DD') %></b></span>
+          <% if (!kfThin) { %><span><%= kfW %> <%= __('words') || '字' %></span><% } %>
+          <span><%= kfThin ? (__('image_post') || '以图为主') : (__('about_min') || '约') + ' ' + kf_minutes(page) + ' ' + (__('min') || '分钟') %></span>
+          <% if (g.repo && g.repo_id) { %><a class="cmt-link" href="#comments"><%= __('comments') || '评论' %></a><% } %>
+        </div>
+      </header>
+
+      <% if (kfDays && kfAge >= kfDays) { %>
+      <div class="outdated"><b><%= __('outdated_title') || '这篇有些年头了' %></b>
+        <span><%= __('outdated_text', kfAge) %></span></div>
+      <% } %>
+
+      <% if (kfT) { %>
+      <details class="toc-m">
+        <summary><span><%= __('toc') || '目录' %> · <%= kfT.count %></span></summary>
+        <div class="tbody"><%- kfT.html %></div>
+      </details>
+      <% } %>
+
+      <article class="prose"><%- page.content %></article>
+
+      <% if (page.tags.length) { %>
+      <div class="art-tags">
+        <span class="lbl"><%= __('tags') || '标签' %></span>
+        <% page.tags.forEach(function (t) { %><a href="<%- url_for(t.path) %>">#<%= t.name %></a><% }) %>
+      </div>
+      <% } %>
+
+      <div class="art-acts">
+        <span class="lbl"><%= __('share') || '分享' %></span>
+        <button type="button" class="act" data-share="copy" data-url="<%= kfAbs %>"><%= __('copy_link') || '复制链接' %></button>
+        <a class="act" href="https://twitter.com/intent/tweet?text=<%= encodeURIComponent(page.title) %>&amp;url=<%= encodeURIComponent(kfAbs) %>" target="_blank" rel="noopener">X</a>
+        <a class="act" href="https://service.weibo.com/share/share.php?title=<%= encodeURIComponent(page.title) %>&amp;url=<%= encodeURIComponent(kfAbs) %>" target="_blank" rel="noopener">微博</a>
+        <% if (theme.post.edit_url) { %>
+        <a class="act end" href="<%= theme.post.edit_url + page.source.replace(/\\/g, '/') %>" target="_blank" rel="noopener"><%= __('edit_page') || '编辑本页' %> ↗</a>
+        <% } %>
+      </div>
+
+      <% if (theme.post.license) { %>
+      <div class="post-license">
+        <span><%= __('license_pre') || '本文采用' %> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" target="_blank" rel="noopener"><%= theme.post.license %></a> <%= __('license_post') || '许可协议' %></span>
+        <span>·</span>
+        <span><%= __('license_note') || '转载请注明出处' %></span>
+        <span class="date"><%= date(page.date, 'YYYY-MM-DD') %></span>
+      </div>
+      <% } %>
+
+      <% if (theme.post.prev_next !== false && (page.prev || page.next)) { %>
+      <div class="pager">
+        <% if (page.prev) { %><a class="pv" href="<%- url_for(page.prev.path) %>"><span class="lbl">← <%= __('prev') || '上一篇' %></span><b><%= page.prev.title %></b></a><% } %>
+        <% if (page.next) { %><a class="nx" href="<%- url_for(page.next.path) %>"><span class="lbl"><%= __('next') || '下一篇' %> →</span><b><%= page.next.title %></b></a><% } %>
+      </div>
+      <% } %>
+    </div>
+
+    <aside class="side">
+      <% if (kfT) { %>
+      <div class="sblk toc">
+        <div class="bh"><span class="lbl"><%= __('toc') || '目录' %></span><span class="lbl"><%= kfT.count %></span></div>
+        <div class="tbody"><%- kfT.html %></div>
+      </div>
+      <% } %>
+
+      <div class="sblk spec">
+        <div class="bh"><span class="lbl"><%= __('at_a_glance') || '速览' %></span><span class="lbl">NO.<%= kf_no(page) %></span></div>
+        <div class="rows">
+          <div class="row"><span class="sk"><%= __('published') || '发布' %></span><span class="sv mono"><%= date(page.date, 'YYYY.MM.DD') %></span></div>
+          <% if (kfUpd) { %><div class="row"><span class="sk"><%= __('updated') || '更新' %></span><span class="sv mono on"><%= date(page.updated, 'YYYY.MM.DD') %></span></div><% } %>
+          <div class="row"><span class="sk"><%= __('category') || '分类' %></span><% if (cat) { %><a class="sv" href="<%- url_for(cat.path) %>"><%= cat.name %></a><% } else { %><span class="sv"><%= __('uncategorized') || '未分类' %></span><% } %></div>
+          <div class="row"><span class="sk"><%= __('word_count') || '字数' %></span><span class="sv mono"><%= kfThin ? '—' : kfW %></span></div>
+          <div class="row"><span class="sk"><%= __('reading') || '阅读' %></span><span class="sv mono"><%= kfThin ? '—' : '≈ ' + kf_minutes(page) + ' min' %></span></div>
+          <% if (kfCode.blocks) { %><div class="row"><span class="sk"><%= __('code') || '代码' %></span><span class="sv mono"><%= kfCode.blocks %> <%= __('blocks') || '块' %> · <%= kfCode.lines %> <%= __('lines') || '行' %></span></div><% } %>
+        </div>
+      </div>
+
+      <% if (kfRel.length) { %>
+      <div class="sblk rel">
+        <div class="bh"><span class="lbl"><%= __('related') || '相关阅读' %></span><span class="lbl"><%= kfRel.length %></span></div>
+        <% kfRel.forEach(function (rp, i) { %>
+          <a class="rr" href="<%- url_for(rp.path) %>" style="--cc:<%= kf_color(kf_cat(rp), i) %>">
+            <i class="d"></i><span class="rt"><%= rp.title %></span><span class="rn"><%= kf_no(rp) %></span>
+          </a>
+        <% }) %>
+      </div>
+      <% } %>
+
+      <a class="sblk stp" href="#" data-top><span><%= __('back_to_top') || '回到顶部' %></span><span class="a">↑</span></a>
+    </aside>
+  </div>
+
+  <% if (kfCmt) { %>
+  <section class="cmt" id="comments">
+    <div class="cmt-h"><span class="lbl"><%= __('comments') || '评论' %></span><span class="lbl">GISCUS</span></div>
+    <div class="giscus" data-repo="<%= g.repo %>" data-repo-id="<%= g.repo_id %>"
+         data-category="<%= g.category || 'Announcements' %>" data-category-id="<%= g.category_id %>"
+         data-mapping="<%= g.mapping || 'pathname' %>"></div>
+  </section>
+  <% } %>
+</div>

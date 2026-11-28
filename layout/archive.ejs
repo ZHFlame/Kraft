@@ -1,0 +1,20 @@
+<% var posts = typeof page.posts.toArray === 'function' ? page.posts.toArray() : page.posts.data %>
+<div class="art">
+  <div class="crumb"><a href="<%- url_for('/') %>"><%= __('home') || '首页' %></a><span>/</span><span><%= __('archive') || '归档' %></span></div>
+  <header class="art-h">
+    <div class="kick"><i></i><%= __('archive') || '归档' %></div>
+    <h1><%= __('archive') || '归档' %></h1>
+    <div class="art-meta"><span><%= __('total_posts', posts.length) %></span></div>
+  </header>
+<% var years = {}; posts.forEach(function (p) { var y = p.date.year(); (years[y] = years[y] || []).push(p); }); %>
+<% Object.keys(years).sort().reverse().forEach(function (y) { %>
+  <div class="ar-y"><b><%= y %></b><span><%= years[y].length %> <%= __('posts') || '篇' %></span><span class="ln"></span></div>
+  <% years[y].forEach(function (p) { %>
+    <a class="ar-row" href="<%- url_for(p.path) %>" style="--cc:<%= kf_color(kf_cat(p), 0) %>">
+      <span class="d"><%= date(p.date, 'MM.DD') %></span><i class="dot"></i>
+      <span class="t"><%= p.title %></span>
+      <span class="f"><%= kf_words(p) === '0' ? '—' : kf_words(p) %></span>
+    </a>
+  <% }) %>
+<% }) %>
+</div>

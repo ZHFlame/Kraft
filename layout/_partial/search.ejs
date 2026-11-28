@@ -1,0 +1,23 @@
+<%
+  var sTip = (__('search_tip') || '输入关键词开始搜索') + ' · <b>↑↓</b> ' + (__('search_pick') || '选择') + ' · <b>↵</b> ' + (__('search_open') || '打开');
+%>
+<div class="kf-search" id="plSearch" hidden
+     data-tip="<%= sTip %>"
+     data-none="<%= __('search_none') || '没有匹配的文章' %>"
+     data-fail="<%= __('search_fail') || '搜索索引加载失败' %>"
+     data-run="<%= __('search_run') || '结果' %>"
+     data-pick="<%= __('search_pick') || '选择' %>"
+     data-open="<%= __('search_open') || '打开' %>"
+     data-hits="<%= __('search_hits') || '匹配 %s 处' %>">
+  <div class="veil" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="<%= __('search') || '搜索' %>">
+    <div class="inp">
+      <span class="ic" aria-hidden="true">⌕</span>
+      <input id="plInput" type="search" placeholder="<%= __('search_ph') || '搜索文章、标签、分类…' %>"
+             aria-label="<%= __('search') || '搜索' %>" autocomplete="off" spellcheck="false">
+      <kbd>esc</kbd>
+    </div>
+    <div class="hint" id="plHint"><%- sTip %></div>
+    <div class="res" id="plRes" role="listbox" aria-label="<%= __('search_run') || '结果' %>"></div>
+  </div>
+</div>

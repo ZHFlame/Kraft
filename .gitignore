@@ -1,0 +1,11 @@
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# 构建产物（主题本身不需要构建，留个保险）
+node_modules/
+public/
+*.log

@@ -1,0 +1,16 @@
+<% var color = kf_color(kf_cat(post), index); var w = kf_words(post); var tg = kf_tags(post, theme.home.card_tags) %>
+<article class="post<%= (typeof lead !== 'undefined' && lead) ? ' lead' : '' %>" style="--cc:<%= color %>">
+  <div class="top">
+    <span class="cwrap"><i class="cdot"></i><span class="cname"><%= kf_cat(post) %></span></span>
+    <span class="no">NO.<%= kf_no(post) %></span>
+  </div>
+  <h3><a href="<%- url_for(post.path) %>"><%= post.title %></a></h3>
+  <% var des = kf_excerpt(post, 92) %>
+  <% if (des) { %><p><%= des %></p><% } %>
+  <div class="foot">
+    <span><%= date(post.date, 'YYYY.MM.DD') %></span>
+    <% if (w !== '0') { %><span class="sep"></span><span><%= w %> <%= __('words') || '字' %></span><% } %>
+    <% if (tg) { %><span class="sep"></span><span class="tg"><%= tg %></span><% } %>
+    <span class="go">→</span>
+  </div>
+</article>

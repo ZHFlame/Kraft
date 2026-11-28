@@ -1,0 +1,75 @@
+menu: Menu
+nav_label: Main navigation
+search: Search
+search_hint: Search posts, tags…
+search_ph: Search posts, tags, categories…
+search_tip: Type to search
+search_run: Results
+search_none: No matching posts
+search_fail: Failed to load search index
+toggle_theme: Toggle theme
+light: Light
+auto: Auto
+dark: Dark
+home: Home
+post: Post
+archive: Archive
+categories: Categories
+tags: Tags
+toc: Contents
+prev: Previous
+next: Next
+word_count: Words
+words: words
+min: min
+about_min: about
+min_read: min read
+image_post: Mostly images
+uncategorized: Uncategorized
+at_a_glance: At a glance
+published: Published
+updated: Updated
+category: Category
+reading: Reading
+code: Code
+blocks: blocks
+lines: lines
+related: Related
+back_to_top: Back to top
+comments: Comments
+comment_empty: No comments yet
+share: Share
+copy_link: Copy link
+copied: Copied
+edit_page: Edit this page
+license_pre: Licensed under
+license_post: License
+license_note: Please credit the source when reposting
+outdated_title: This post is old
+outdated_text: Written %s days ago. Details may have changed — check the official docs.
+skip_to_content: Skip to content
+pv: views
+rss: RSS
+latest: Latest
+earlier: Earlier posts
+all_posts: All %s posts
+recently: Latest
+posts: posts
+category_unit: categories
+updated_at: Updated
+code_composition: Codebase
+total_lines: Total
+avg_per_post: Avg
+total_posts: "%s posts"
+prev_page: Prev
+next_page: Next
+search_pick: select
+search_open: open
+search_hits: "{n} hits"
+nf_title: This page may still be on some branch
+nf_text: The link is broken, or the post title changed.
+nf_home: Home
+nf_archive: Archive
+contact: Contact
+often: Mostly writes
+post_count: Posts
