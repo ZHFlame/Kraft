@@ -1,0 +1,2 @@
+# Kraft
+A Hexo Theme.
